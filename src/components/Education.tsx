@@ -1,4 +1,4 @@
-import { certificates, education, type Certificate } from '../content';
+import { certificates, courseCertificates, education, type Certificate } from '../content';
 import { certificateImages } from './certificateImages';
 import { Section } from './Section';
 
@@ -10,6 +10,23 @@ export function Education({ onOpenCertificate }: { onOpenCertificate: (id: Certi
       <p className="mt-1 text-lg text-muted">
         {education.graduation}, CGPA {education.cgpa}
       </p>
+
+      <ul className="mt-12 divide-y divide-ink/15 border-y border-ink/15">
+        {courseCertificates.map((certificate) => (
+          <li key={certificate.id} className="flex flex-wrap items-center justify-between gap-x-8 gap-y-1 py-4">
+            <div>
+              <p className="text-lg font-bold tracking-tight">{certificate.title}</p>
+              <p className="text-muted">
+                {certificate.provider}, {certificate.date}. ID {certificate.credentialId}
+              </p>
+            </div>
+            <a href={certificate.url} className="link inline-flex min-h-11 items-center">
+              Verify on {certificate.provider}
+              <span className="sr-only">: {certificate.title}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
 
       <ul className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2">
         {Object.values(certificates).map((certificate) => {

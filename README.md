@@ -26,7 +26,7 @@ npm run dev        # http://localhost:5173
 | `src/lib/contact.ts` | Form validation and EmailJS delivery |
 | `src/components/`, `src/pages/` | Interface |
 | `scripts/` | Shared page metadata, sitemap and prerendering |
-| `documents/Muhammad_Fahim_CV.docx` | Original CV |
+| `documents/Muhammad_Fahim_CV.docx` | The CV in Word, for editing |
 | `public/Muhammad_Fahim_Software_Engineer_CV.pdf` | The CV visitors download |
 
 ## Update the CV

@@ -1,6 +1,6 @@
 /**
  * Single source of truth for everything the site says about Muhammad Fahim.
- * Facts come from documents/Muhammad_Fahim_CV.docx, the two certificates and
+ * Facts come from documents/Muhammad_Fahim_CV.docx, the certificates and
  * public GitHub repositories. Update the CV first, then this file.
  */
 
@@ -20,6 +20,16 @@ export interface Certificate {
   date: string;
   credentialId?: string;
   pdf: string;
+}
+
+/** A certificate anyone can check on the provider's own website. */
+export interface CourseCertificate {
+  id: string;
+  title: string;
+  provider: string;
+  date: string;
+  credentialId: string;
+  url: string;
 }
 
 export interface Role {
@@ -62,6 +72,8 @@ export const person = {
   githubLabel: 'github.com/Muhammadfahim135',
   linkedin: 'https://www.linkedin.com/in/muhammad-fahim-a21a83361/',
   linkedinLabel: 'linkedin.com/in/muhammad-fahim-a21a83361',
+  website: 'https://muhammad-fahim-portfolio.vercel.app/',
+  websiteLabel: 'muhammad-fahim-portfolio.vercel.app',
 };
 
 export const cvSummary =
@@ -250,6 +262,25 @@ export const certificates: Record<Certificate['id'], Certificate> = {
   },
 };
 
+export const courseCertificates: CourseCertificate[] = [
+  {
+    id: 'ibm-full-stack',
+    title: 'IBM Full Stack Software Developer Professional Certificate',
+    provider: 'Coursera',
+    date: 'Oct 2026',
+    credentialId: 'O1E06Y3C9UIC',
+    url: 'https://www.coursera.org/account/accomplishments/specialization/O1E06Y3C9UIC',
+  },
+  {
+    id: 'google-ai',
+    title: 'Google AI Professional Certificate',
+    provider: 'Coursera',
+    date: 'Sep 2026',
+    credentialId: 'RPFFSKRQ21HR',
+    url: 'https://www.coursera.org/account/accomplishments/specialization/RPFFSKRQ21HR',
+  },
+];
+
 /** The CV as separate lines, which is what the role matcher ranks. */
 export interface CvLine {
   id: string;
@@ -288,6 +319,11 @@ export const cvLines: CvLine[] = [
     label: 'Education',
     text: 'Bachelor of Science in Software Engineering, expected February 2027. Shifa Tameer-e-Millat University.',
   },
+  ...courseCertificates.map((certificate) => ({
+    id: certificate.id,
+    label: 'Certificate',
+    text: `${certificate.title}, ${certificate.provider}.`,
+  })),
 ];
 
 export const rolePresets = [

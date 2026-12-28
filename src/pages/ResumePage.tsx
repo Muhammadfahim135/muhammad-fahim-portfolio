@@ -1,13 +1,13 @@
 import type { ReactNode } from 'react';
 import { Download, Printer } from 'lucide-react';
 import { Layout } from '../components/Layout';
-import { certificates, CV_PDF, cvSummary, education, person, projects, roles, skillGroups } from '../content';
+import { certificates, courseCertificates, CV_PDF, cvSummary, education, person, projects, roles, skillGroups } from '../content';
 
 function Block({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="mt-9 print:mt-3.5">
+    <section className="mt-9 print:mt-2.5">
       <h2 className="border-b-2 border-ink pb-1.5 text-xl font-bold tracking-tight print:border-b print:pb-0.5 print:text-[0.9375rem]">{title}</h2>
-      <div className="mt-4 space-y-5 print:mt-1.5 print:space-y-2">{children}</div>
+      <div className="mt-4 space-y-5 print:mt-1 print:space-y-1.5">{children}</div>
     </section>
   );
 }
@@ -66,6 +66,11 @@ export function ResumePage() {
               <li>
                 <a href={`mailto:${person.email}`} className="underline underline-offset-4 hover:text-ink">
                   {person.email}
+                </a>
+              </li>
+              <li>
+                <a href={person.website} className="break-all underline underline-offset-4 hover:text-ink">
+                  {person.websiteLabel}
                 </a>
               </li>
               <li>
@@ -138,6 +143,14 @@ export function ResumePage() {
 
           <Block title="Certifications and recognition">
             <ul className={bullets}>
+              {courseCertificates.map((certificate) => (
+                <li key={certificate.id}>
+                  <a href={certificate.url} className="font-bold underline underline-offset-4">
+                    {certificate.title}
+                  </a>
+                  , {certificate.provider} ({certificate.date}, ID {certificate.credentialId}).
+                </li>
+              ))}
               {Object.values(certificates).map((certificate) => (
                 <li key={certificate.id}>
                   <a href={certificate.pdf} className="font-bold underline underline-offset-4">
