@@ -11,6 +11,7 @@ test('different spellings become the same term', () => {
   assert.deepEqual(terms('React ReactJS React.js'), ['react', 'react', 'react']);
   assert.deepEqual(terms('front-end Front End frontend'), ['frontend', 'frontend', 'frontend']);
   assert.deepEqual(terms('Postgres and PostgreSQL'), ['postgresql', 'postgresql']);
+  assert.deepEqual(terms('Express and Express.js'), ['express', 'express']);
   assert.deepEqual(terms('RESTful APIs, REST API'), ['rest', 'api', 'rest', 'api']);
   assert.deepEqual(terms('C++, C# and .NET'), ['c++', 'c#', '.net']);
 });
@@ -56,7 +57,8 @@ test('gaps are reported only for technologies the CV does not mention', () => {
   assert.deepEqual(missingTech('TypeScript and PostgreSQL', corpus), []);
   assert.deepEqual(missingTech('Kubernetes, Jenkins, CI/CD, C# and .NET', corpus), ['Kubernetes', 'Jenkins', 'CI/CD', 'C#', '.NET']);
   assert.deepEqual(missingTech('express ideas clearly in a swift team', corpus), []);
-  assert.deepEqual(missingTech('Express and Swift', corpus), ['Express', 'Swift']);
+  assert.deepEqual(missingTech('Spring and Swift', corpus), ['Spring', 'Swift']);
+  assert.deepEqual(missingTech('Express', corpus), []);
 });
 
 test('empty or unrelated text gives no matches', () => {

@@ -210,7 +210,7 @@ dialog::backdrop {
 
 @media print {
   @page {
-    margin: 11mm 13mm;
+    margin: 9mm 13mm;
   }
 
   .no-print {

@@ -76,8 +76,10 @@ export const person = {
   websiteLabel: 'muhammad-fahim-portfolio.vercel.app',
 };
 
+export const cvHeadline = 'Software Engineer, Frontend & Full Stack Development';
+
 export const cvSummary =
-  'Entry-level Software Engineer (BSSE, expected February 2027) with frontend-focused experience in React.js, Next.js and TypeScript, and working knowledge of Python and REST-based backends. Completed two internships: Frontend Development at DevelopersHub Corporation (Best Award) and the TezHost Internship Program 2026 (Certificate of Appreciation). Builds frontend and analytics features for ProfessorOS, an AI-powered academic assessment platform, as part of a team final-year project. Looking for a junior full stack or frontend role.';
+  'Final-year Software Engineering student (graduating February 2027) focused on frontend development with React.js, Next.js and TypeScript, with working knowledge of Node.js and Python backends. Built a full stack clinic management system; responsible for the web frontend and Analytics Dashboard of ProfessorOS, a team final-year project. Completed two internships, with the Best Award at DevelopersHub Corporation. Looking for a junior frontend or full stack role in Islamabad (on-site or hybrid) or remote.';
 
 export const navLinks = [
   { id: 'projects', label: 'Projects' },
@@ -90,45 +92,35 @@ export const navLinks = [
 
 export const skillGroups: SkillGroup[] = [
   {
+    id: 'languages',
+    name: 'Programming',
+    cvLabel: 'Languages',
+    skills: ['JavaScript', 'TypeScript', 'Python', 'Java', 'Dart', 'SQL'],
+  },
+  {
     id: 'frontend',
-    name: 'Frontend',
-    cvLabel: 'Frontend',
-    skills: [
-      'HTML5',
-      'CSS3',
-      'JavaScript',
-      'TypeScript',
-      'React.js',
-      'Next.js',
-      'Tailwind CSS',
-      'Framer Motion',
-    ],
+    name: 'Frontend & mobile',
+    cvLabel: 'Frontend & Mobile',
+    skills: ['React.js', 'Next.js', 'Tailwind CSS', 'Framer Motion', 'HTML5', 'CSS3', 'Flutter'],
   },
   {
     id: 'backend',
     name: 'Backend',
-    cvLabel: 'Backend & APIs',
-    skills: ['Node.js', 'REST APIs', 'Next.js API Routes', 'FastAPI'],
+    cvLabel: 'Backend',
+    skills: ['Node.js', 'Express.js', 'Next.js API Routes', 'FastAPI', 'REST APIs'],
   },
   {
     id: 'databases',
     name: 'Databases',
     cvLabel: 'Databases',
-    skills: ['PostgreSQL', 'MySQL', 'Firebase', 'Firestore'],
-  },
-  {
-    id: 'languages',
-    name: 'Programming',
-    cvLabel: 'Languages',
-    skills: ['JavaScript', 'TypeScript', 'Python', 'Java', 'Dart'],
+    skills: ['PostgreSQL', 'MySQL', 'Firebase (Firestore)'],
   },
   {
     id: 'ai',
     name: 'AI & data',
-    cvLabel: 'AI / Data',
-    skills: ['Python', 'NLP', 'TF-IDF', 'Scikit-learn', 'Pandas', 'NumPy'],
+    cvLabel: 'AI & Data',
+    skills: ['Scikit-learn', 'NLP', 'TF-IDF', 'Pandas', 'NumPy'],
   },
-  { id: 'mobile', name: 'Mobile', cvLabel: 'Mobile', skills: ['Flutter'] },
   { id: 'tools', name: 'Tools', cvLabel: 'Tools', skills: ['Git', 'GitHub'] },
 ];
 
@@ -164,7 +156,7 @@ export const projects: Record<Project['id'], Project> = {
       'Reports that export to CSV',
       'An audit log of staff actions',
     ],
-    stack: ['React.js', 'TypeScript', 'Node.js', 'Express', 'REST APIs', 'PostgreSQL'],
+    stack: ['React.js', 'TypeScript', 'Node.js', 'Express.js', 'REST APIs', 'PostgreSQL'],
     repo: 'https://github.com/Muhammadfahim135/clinic-management-system',
   },
   'resume-ranker': {
@@ -215,8 +207,7 @@ export const roles: Role[] = [
     period: 'Nov 2025 – Dec 2025',
     award: 'Best Award',
     points: [
-      'Completed a six-week virtual internship in Frontend Development (Certificate ID: DHC-2034).',
-      'Received the Best Award for exceptional performance, technical skills and contributions during the program.',
+      'Completed a six-week frontend development internship and received the Best Award for performance and technical skills.',
     ],
     certificate: 'developershub',
   },
@@ -227,9 +218,7 @@ export const roles: Role[] = [
     context: 'Internship Program 2026',
     period: '2026',
     award: 'Certificate of Appreciation',
-    points: [
-      'Received a Certificate of Appreciation (November 23, 2026) for outstanding and exemplary performance as an intern.',
-    ],
+    points: ['Received a Certificate of Appreciation for performance as an intern (November 2026).'],
     certificate: 'tezhost',
   },
 ];
@@ -237,7 +226,8 @@ export const roles: Role[] = [
 export const education = {
   degree: 'Bachelor of Science in Software Engineering',
   short: 'BSSE',
-  school: 'Shifa Tameer-e-Millat University, Pakistan',
+  school: 'Shifa Tameer-e-Millat University, Islamabad, Pakistan',
+  period: '2023 – Feb 2027 (expected)',
   graduation: 'Expected February 2027',
   cgpa: '3.08/4.00',
 };
@@ -295,24 +285,29 @@ export const cvLines: CvLine[] = [
     text: group.skills.join(', '),
   })),
   {
+    id: 'clinic',
+    label: 'Project: Clinic Management System',
+    text: 'Full stack web app for patient records, appointments, visits, prescriptions and billing, in React.js, TypeScript, Node.js, Express.js and PostgreSQL. JWT sign-in and separate permissions for each role, checked by the API.',
+  },
+  {
     id: 'professor-os',
     label: 'Project: ProfessorOS',
-    text: 'AI-powered academic assessment platform built with Flutter, FastAPI, PostgreSQL, Celery and Redis. Responsible for frontend development and the Analytics Dashboard module.',
+    text: 'AI-powered academic assessment platform in Flutter, FastAPI, PostgreSQL, Celery and Redis. Responsible for the Flutter web frontend, course and assignment management, the Analytics Dashboard and the PostgreSQL schema design.',
   },
   {
     id: 'resume-ranker',
     label: 'Project: ResumeRanker',
-    text: 'Resume screening application in Python and Scikit-learn that ranks candidates using TF-IDF-based NLP techniques.',
+    text: 'Resume screening application in Python and Scikit-learn that ranks candidates using NLP and TF-IDF.',
   },
   {
     id: 'developershub',
     label: 'Experience: DevelopersHub Corporation',
-    text: 'Six-week virtual internship in Frontend Development. Received the Best Award for exceptional performance and technical skills.',
+    text: 'Six-week virtual frontend development internship. Best Award for performance and technical skills.',
   },
   {
     id: 'tezhost',
     label: 'Experience: TezHost',
-    text: 'Internship Program 2026. Certificate of Appreciation for outstanding and exemplary performance as an intern.',
+    text: 'Internship Program 2026. Certificate of Appreciation for performance as an intern.',
   },
   {
     id: 'education',
@@ -335,7 +330,7 @@ export const rolePresets = [
   {
     id: 'react',
     label: 'React / Next.js',
-    text: 'React.js developer to build features in Next.js and TypeScript, consume REST APIs and add motion with Framer Motion. GraphQL is a plus.',
+    text: 'React.js developer to build features in Next.js and TypeScript, style them with Tailwind CSS and Framer Motion, and connect REST APIs. GraphQL is a plus.',
   },
   {
     id: 'full-stack',

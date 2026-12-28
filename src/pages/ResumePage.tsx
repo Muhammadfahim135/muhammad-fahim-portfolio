@@ -1,13 +1,13 @@
 import type { ReactNode } from 'react';
 import { Download, Printer } from 'lucide-react';
 import { Layout } from '../components/Layout';
-import { certificates, courseCertificates, CV_PDF, cvSummary, education, person, projects, roles, skillGroups } from '../content';
+import { certificates, courseCertificates, CV_PDF, cvHeadline, cvSummary, education, person, projects, roles, skillGroups } from '../content';
 
 function Block({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="mt-9 print:mt-2.5">
+    <section className="mt-9 print:mt-1.5">
       <h2 className="border-b-2 border-ink pb-1.5 text-xl font-bold tracking-tight print:border-b print:pb-0.5 print:text-[0.9375rem]">{title}</h2>
-      <div className="mt-4 space-y-5 print:mt-1 print:space-y-1.5">{children}</div>
+      <div className="mt-4 space-y-5 print:mt-1 print:space-y-1">{children}</div>
     </section>
   );
 }
@@ -38,6 +38,7 @@ const bullets = 'mt-1.5 list-disc space-y-1 pl-5 marker:text-ink/40 print:mt-0.5
 
 export function ResumePage() {
   const professorOS = projects['professor-os'];
+  const { clinic } = projects;
   const resumeRanker = projects['resume-ranker'];
 
   return (
@@ -54,13 +55,13 @@ export function ResumePage() {
           </button>
         </div>
 
-        <article className="mx-auto max-w-[52rem] rounded-2xl border border-ink/10 bg-surface px-5 py-8 sm:px-12 sm:py-12 print:max-w-none print:border-0 print:p-0 print:text-xs print:leading-snug">
+        <article className="mx-auto max-w-[52rem] rounded-2xl border border-ink/10 bg-surface px-5 py-8 sm:px-12 sm:py-12 print:max-w-none print:border-0 print:p-0 print:text-[0.71875rem] print:leading-[1.25]">
           <header>
-            <h1 className="text-section font-extrabold print:text-3xl">{person.name}</h1>
-            <p className="mt-2 text-xl font-semibold text-petrol print:text-base">
-              {person.title}, {person.focus}
+            <h1 className="text-section font-extrabold print:text-2xl">{person.name}</h1>
+            <p className="mt-2 text-xl font-semibold text-petrol print:mt-0.5 print:text-base">
+              {cvHeadline}
             </p>
-            <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-muted">
+            <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-muted print:mt-1 print:gap-y-0">
               <li>{person.location}</li>
               <li>{person.phone}</li>
               <li>
@@ -90,42 +91,8 @@ export function ResumePage() {
             <p>{cvSummary}</p>
           </Block>
 
-          <Block title="Professional experience">
-            {roles.map((role) => (
-              <Entry key={role.id} title={role.title} detail={`${role.company} (${role.context})`} date={role.period}>
-                <ul className={bullets}>
-                  {role.points.map((point) => (
-                    <li key={point}>{point}</li>
-                  ))}
-                </ul>
-              </Entry>
-            ))}
-          </Block>
-
-          <Block title="Projects">
-            <Entry title={professorOS.name} detail={professorOS.kind} date="Apr 2026 – Feb 2027">
-              <p className="mt-0.5 text-muted">Final year project, team. {professorOS.stack.join(', ')}</p>
-              <ul className={bullets}>
-                <li>
-                  Platform for Pakistani universities covering AI grading, explainable feedback, plagiarism detection,
-                  code editor, AI teaching assistant and proctoring.
-                </li>
-                <li>Responsible for frontend development and the Analytics Dashboard module within a multi-module team project.</li>
-              </ul>
-            </Entry>
-            <Entry title={resumeRanker.name} detail={resumeRanker.kind}>
-              <p className="mt-0.5 text-muted">{resumeRanker.stack.join(', ')}</p>
-              <ul className={bullets}>
-                <li>
-                  Resume screening application that processes resume text and ranks candidates using TF-IDF-based NLP
-                  techniques.
-                </li>
-              </ul>
-            </Entry>
-          </Block>
-
           <Block title="Technical skills">
-            <dl className="grid gap-x-6 gap-y-1 sm:grid-cols-[9rem_minmax(0,1fr)] print:grid-cols-[8rem_minmax(0,1fr)] print:gap-y-0.5">
+            <dl className="grid gap-x-6 gap-y-1 sm:grid-cols-[10rem_minmax(0,1fr)] print:grid-cols-[8.5rem_minmax(0,1fr)] print:gap-y-0.5">
               {skillGroups.map((group) => (
                 <div key={group.id} className="contents">
                   <dt className="font-bold">{group.cvLabel}</dt>
@@ -135,13 +102,75 @@ export function ResumePage() {
             </dl>
           </Block>
 
+          <Block title="Projects">
+            <Entry title={clinic.name} detail="full stack">
+              <p className="mt-0.5 text-muted">
+                {clinic.stack.join(', ')}.{' '}
+                <a href={clinic.repo} className="underline underline-offset-4 hover:text-ink">
+                  Source code<span className="sr-only"> for {clinic.name}</span>
+                </a>
+              </p>
+              <ul className={bullets}>
+                <li>
+                  Built a web app for patient records, appointments, visits, prescriptions and billing, with a REST API of
+                  68 endpoints and a PostgreSQL database of 14 tables.
+                </li>
+                <li>
+                  Added JWT sign-in and separate permissions for admins, doctors and receptionists, checked by the API and
+                  not only hidden in the interface.
+                </li>
+                <li>Added part payments with a payment history, reports that export to CSV, and an audit log of staff actions.</li>
+              </ul>
+            </Entry>
+            <Entry title={professorOS.name} detail={professorOS.kind} date="Apr 2026 – Present">
+              <p className="mt-0.5 text-muted">Final-year project. {professorOS.stack.join(', ')}</p>
+              <ul className={bullets}>
+                <li>
+                  Responsible for the Flutter web frontend, course and assignment management, the Analytics Dashboard and
+                  the PostgreSQL schema design in a three-person team.
+                </li>
+                <li>The Analytics Dashboard shows average grade, pass rate, at-risk students and grade distribution.</li>
+                <li>
+                  In development for Pakistani universities; scope includes AI grading, plagiarism detection and proctoring.
+                </li>
+              </ul>
+            </Entry>
+            <Entry title={resumeRanker.name} detail={resumeRanker.kind}>
+              <p className="mt-0.5 text-muted">{resumeRanker.stack.join(', ')}</p>
+              <ul className={bullets}>
+                <li>Resume screening application that processes resume text and ranks candidates using TF-IDF.</li>
+              </ul>
+            </Entry>
+          </Block>
+
+          <Block title="Experience">
+            {roles.map((role) => {
+              const certificate = certificates[role.certificate];
+              return (
+                <Entry key={role.id} title={role.title} detail={`${role.company} (${role.context})`} date={role.period}>
+                  <ul className={bullets}>
+                    {role.points.map((point) => (
+                      <li key={point}>
+                        {point}{' '}
+                        <a href={certificate.pdf} className="underline underline-offset-4 hover:text-ink">
+                          Certificate{certificate.credentialId && ` ${certificate.credentialId}`}
+                          <span className="sr-only"> from {role.company}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </Entry>
+              );
+            })}
+          </Block>
+
           <Block title="Education">
-            <Entry title={`${education.degree} (${education.short})`} detail={`CGPA ${education.cgpa}`} date={education.graduation}>
+            <Entry title={`${education.degree} (${education.short})`} detail={`CGPA ${education.cgpa}`} date={education.period}>
               <p className="text-muted">{education.school}</p>
             </Entry>
           </Block>
 
-          <Block title="Certifications and recognition">
+          <Block title="Certifications">
             <ul className={bullets}>
               {courseCertificates.map((certificate) => (
                 <li key={certificate.id}>
@@ -149,15 +178,6 @@ export function ResumePage() {
                     {certificate.title}
                   </a>
                   , {certificate.provider} ({certificate.date}, ID {certificate.credentialId}).
-                </li>
-              ))}
-              {Object.values(certificates).map((certificate) => (
-                <li key={certificate.id}>
-                  <a href={certificate.pdf} className="font-bold underline underline-offset-4">
-                    {certificate.title}
-                  </a>
-                  , {certificate.issuer}. {certificate.award} ({certificate.date}
-                  {certificate.credentialId && `, certificate ID ${certificate.credentialId}`}).
                 </li>
               ))}
             </ul>

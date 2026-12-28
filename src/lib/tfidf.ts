@@ -42,6 +42,7 @@ const PHRASES: [RegExp, string][] = [
   [/react(?:\.js|js)?/, 'react'],
   [/next(?:\.js|js)/, 'next.js'],
   [/node(?:\.js|js)?/, 'node.js'],
+  [/express(?:\.js|js)/, 'express'],
   [/postgres(?:ql)?/, 'postgresql'],
   [/rest(?:ful)?(?=[\s-]+(?:apis?|based|backends?|services?))/, 'rest'],
   [/apis?/, 'api'],
