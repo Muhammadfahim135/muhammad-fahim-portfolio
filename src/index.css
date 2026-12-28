@@ -1,0 +1,233 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Arial, resized to Schibsted Grotesk's metrics so text does not jump when the font arrives. */
+@font-face {
+  font-family: 'Schibsted Fallback';
+  src: local('Arial'), local('Liberation Sans'), local('Roboto');
+  size-adjust: 101%;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --canvas: 244 246 248;
+    --surface: 255 255 255;
+    --sunk: 230 235 240;
+    --ink: 13 24 38;
+    --muted: 66 82 102;
+    --subtle: 88 104 124;
+    --mark: 255 196 71;
+    --on-mark: 13 24 38;
+    --petrol: 14 88 113;
+    --danger: 172 40 30;
+    --success: 18 104 68;
+    --hit: 255 196 71 / 0.55;
+  }
+
+  .dark {
+    color-scheme: dark;
+    --canvas: 11 19 31;
+    --surface: 19 30 46;
+    --sunk: 15 25 40;
+    --ink: 237 242 247;
+    --muted: 173 187 204;
+    --subtle: 139 155 175;
+    --petrol: 132 203 224;
+    --danger: 255 143 128;
+    --success: 116 214 164;
+    --hit: 255 196 71 / 0.3;
+  }
+
+  html {
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+    font-synthesis: none;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--petrol));
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: rgb(var(--mark));
+    color: rgb(var(--on-mark));
+  }
+
+  mark {
+    color: inherit;
+    border-radius: 3px;
+    padding: 0.06em 0.1em;
+    margin: 0 -0.05em;
+    background: rgb(var(--hit));
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-[1220px] px-5 sm:px-8;
+  }
+
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-5 py-2.5 text-[0.9375rem] font-semibold transition-colors duration-150;
+  }
+
+  .btn-primary {
+    @apply bg-mark text-on-mark hover:bg-[#ffd06b];
+  }
+
+  .btn-outline {
+    @apply border border-ink/25 text-ink hover:border-ink/60 hover:bg-ink/5;
+  }
+
+  .link {
+    @apply font-semibold text-ink underline decoration-mark decoration-2 underline-offset-4 transition-colors hover:text-petrol;
+  }
+
+  .icon-btn {
+    @apply inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-muted transition-colors hover:bg-ink/5 hover:text-ink;
+  }
+
+  .input {
+    @apply w-full rounded-lg border border-ink/30 bg-canvas px-3.5 py-2.5 text-base text-ink placeholder:text-subtle hover:border-ink/50 focus:border-petrol focus:outline-none focus:ring-2 focus:ring-petrol/40;
+  }
+
+  .input[aria-invalid='true'] {
+    @apply border-danger;
+  }
+
+  /* The one gradient: a night-to-dawn field that sits behind working things. */
+  .field {
+    background-color: #0d2236;
+    background-image:
+      radial-gradient(58% 46% at 82% 108%, #ffcf7d 0%, rgb(246 176 74 / 0.72) 32%, rgb(214 140 72 / 0) 100%),
+      radial-gradient(95% 70% at 70% 100%, rgb(64 138 152 / 0.95) 0%, rgb(32 92 116 / 0) 100%),
+      linear-gradient(168deg, #0a1626 0%, #0f2c45 55%, #1a5268 100%);
+  }
+}
+
+/* Motion. Everything below is optional: without support the page is simply static. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .hit {
+    background-color: transparent;
+    background-image: linear-gradient(rgb(var(--hit)), rgb(var(--hit)));
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    animation: highlight 420ms cubic-bezier(0.3, 0.7, 0.2, 1) 120ms backwards;
+  }
+
+  .bar {
+    transform-origin: left;
+    animation: grow 520ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+
+  .enter {
+    animation: rise 620ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+
+  dialog[open] {
+    animation: rise 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  @supports (animation-timeline: view()) {
+    .rise {
+      animation: rise linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+
+    .progress {
+      display: block;
+      transform-origin: left;
+      animation: grow linear;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+.progress {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .progress {
+      display: block;
+    }
+  }
+}
+
+@keyframes highlight {
+  from {
+    background-size: 0% 100%;
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+::view-transition-group(*) {
+  animation-duration: 320ms;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+dialog::backdrop {
+  background: rgb(6 12 20 / 0.72);
+}
+
+@media print {
+  @page {
+    margin: 11mm 13mm;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  * {
+    animation: none !important;
+  }
+
+  :root,
+  .dark {
+    --canvas: 255 255 255;
+    --surface: 255 255 255;
+    --ink: 13 24 38;
+    --muted: 50 62 78;
+    --subtle: 70 84 102;
+    --petrol: 14 88 113;
+  }
+}
